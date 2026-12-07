@@ -287,38 +287,81 @@ a {
     opacity: 1;
 }
 
-/* ── 태그 칩: 민트 틴트 + mint-700 ───────────────────── */
-.tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0 0 var(--space-5);
-}
-
-.feed-item .tag-list {
+/* ── 출처: 이미지 아래 작은 회색 글 ─────────────────── */
+.feed-item .feed-item__source {
     margin: var(--space-3) 0 0;
+    color: var(--fg-3);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
 }
 
-.tag-list a {
+/* ── 데브이벤트로 보내는 안내: 헤더와 같은 민트 간판 (시그니처) ── */
+.more-humor {
+    margin: var(--space-8) 0 calc(var(--space-4) + 6px); /* sticker 그림자 6px 여유 */
+    padding: var(--space-7) var(--space-6);
+    background-color: var(--primary);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sticker);
+    text-align: center;
+}
+
+.more-humor__title {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--fg-1);
+    text-wrap: balance;
+    word-break: keep-all;
+}
+
+.more-humor__lead {
+    margin: 0 0 var(--space-6);
+    color: var(--fg-1);
+    font-size: 15px;
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+/* button-primary MD: 검정 알약 + 흰 글자 */
+.more-humor__button {
     display: inline-flex;
     align-items: center;
-    height: 22px;
-    padding: 0 10px;
+    justify-content: center;
+    height: 56px;
+    padding: 0 var(--space-6);
     border-radius: var(--r-pill);
-    background-color: var(--primary-tint);
-    color: var(--mint-700);
-    font-size: 11px;
+    background-color: var(--fg-1);
+    color: var(--bg-surface);
+    font-size: 16px;
     font-weight: 700;
+    transition: background-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
-.tag-list a:hover {
-    background-color: var(--primary);
-    color: var(--fg-1);
+.more-humor__button:hover {
+    background-color: var(--fg-2);
 }
 
-/* ── 알약 버튼 (공통) ────────────────────────────────── */
-.pagination a,
-.pagination span,
+.more-humor__button:active {
+    transform: scale(0.98);
+}
+
+.more-humor__button:focus-visible {
+    outline: 3px solid var(--bg-surface);
+    outline-offset: 3px;
+}
+
+/* ── 알약 버튼 ghost (404) ──────────────────────────── */
+.back-home {
+    margin: 0 0 var(--space-4);
+    text-align: center;
+}
+
 .back-home a {
     display: inline-flex;
     align-items: center;
@@ -326,155 +369,20 @@ a {
     height: 40px;
     padding: 0 var(--space-4);
     border-radius: var(--r-pill);
-    font-size: 14px;
-    font-weight: 600;
-    transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
-}
-
-/* ghost: 투명 + 1.5px 보더 */
-.pagination a,
-.back-home a {
     background-color: transparent;
     border: 1.5px solid var(--border-2);
-    color: var(--fg-1);
+    color: var(--fg-2);
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 
-.pagination a:hover,
 .back-home a:hover {
     border-color: var(--border-strong);
 }
 
-.pagination a:active,
 .back-home a:active {
     transform: scale(0.98);
-}
-
-/* ── 페이지네이션 ─────────────────────────────────── */
-.pagination {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: var(--space-7) 0 var(--space-4);
-}
-
-.pagination .current {
-    background-color: var(--fg-1);
-    color: var(--bg-surface);
-    border: 1.5px solid var(--fg-1);
-}
-
-.pagination .gap {
-    height: auto;
-    padding: 0 var(--space-1);
-    color: var(--fg-4);
-    background: none;
-}
-
-/* ── 상세 이전/다음 ───────────────────────────────── */
-.detail-nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-3);
-    margin: var(--space-7) 0 var(--space-3);
-}
-
-.detail-nav__item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    min-width: 0;
-    padding: var(--space-3) var(--space-4);
-    background-color: var(--bg-surface);
-    border: 1.5px solid var(--border-2);
-    border-radius: var(--r-md);
-    transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
-}
-
-.detail-nav__item--next {
-    text-align: right;
-    align-items: flex-end;
-}
-
-a.detail-nav__item:hover {
-    border-color: var(--border-strong);
-}
-
-a.detail-nav__item:active {
-    transform: scale(0.98);
-}
-
-.detail-nav__item.is-empty {
-    background-color: transparent;
-    border-style: dashed;
-    color: var(--fg-4);
-}
-
-.detail-nav__label {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--fg-3);
-}
-
-.detail-nav__item.is-empty .detail-nav__label {
-    color: var(--fg-4);
-}
-
-.detail-nav__title {
-    width: 100%;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--fg-1);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.detail-nav__item.is-empty .detail-nav__title {
-    color: var(--fg-4);
-    font-weight: 500;
-}
-
-.back-home {
-    margin: 0 0 var(--space-4);
-    text-align: center;
-}
-
-.back-home a {
-    color: var(--fg-2);
-}
-
-/* ── 안내: 끝 / 로딩 ─────────────────────────────── */
-.end-message {
-    padding: var(--space-6) 0;
-    text-align: center;
-    color: var(--fg-3);
-    font-size: 13px;
-}
-
-.loading-indicator {
-    text-align: center;
-    padding: var(--space-5);
-    color: var(--fg-3);
-    font-size: 13px;
-}
-
-.loading-indicator p {
-    margin: 0;
-}
-
-.spinner {
-    width: 32px;
-    height: 32px;
-    margin: 0 auto var(--space-2);
-    border: 3px solid var(--primary);
-    border-top-color: var(--fg-1);
-    border-radius: 50%;
-    animation: spin 0.9s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
 }
 
 /* ── 모달 ────────────────────────────────────────── */
@@ -596,12 +504,15 @@ a.detail-nav__item:active {
         font-size: 28px;
     }
 
-    .detail-nav {
-        grid-template-columns: 1fr;
+    .more-humor {
+        padding: var(--space-6) var(--space-4);
     }
 
-    .detail-nav__item--next {
-        text-align: left;
-        align-items: flex-start;
+    .more-humor__title {
+        font-size: 24px;
+    }
+
+    .more-humor__button {
+        width: 100%;
     }
 }
