@@ -1,0 +1,49 @@
+.wrap {
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: var(--de-bg);
+  color: var(--de-ink);
+}
+
+// 로고를 감싼 h1. 브라우저 기본 여백 · 글자 크기를 없애 로고만 둔 것과 같게 보인다
+.title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.logo {
+  display: block;
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+  color: var(--de-logo);
+}
+
+.links {
+  display: flex;
+  gap: 10px;
+
+  a {
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: var(--de-surface);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+
+    &:hover {
+      background: var(--de-line);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--de-blue);
+      outline-offset: 2px;
+    }
+  }
+}

@@ -1,0 +1,51 @@
+@import '~styles/_variables.scss';
+@import '~styles/_mixin.scss';
+
+.wrap {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 96px var(--gutter) 40px;
+  text-align: center;
+
+  @include de-mobile {
+    padding-top: 64px;
+  }
+}
+
+.code {
+  margin: 0;
+  font: 800 13px/1 $de-mono;
+  letter-spacing: 0.08em;
+  color: var(--de-hint);
+}
+
+.title {
+  margin: 14px 0 0;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+
+.sub {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--de-sub);
+  word-break: keep-all;
+}
+
+.button {
+  @include de-button-reset;
+  @include de-press;
+  margin-top: 26px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--de-ink);
+  color: var(--de-bg);
+  font-size: 14.5px;
+  font-weight: 700;
+}

@@ -1,0 +1,159 @@
+@use '/styles/_color.scss' as *;
+
+html[data-theme='light'] {
+  // 스크롤바·select 목록 같은 브라우저 기본 부품도 테마를 따르게 한다
+  color-scheme: light;
+
+  // KTB brand
+  --ktb-tech-blue: #{$ktb-tech-blue};
+  --ktb-tech-navy: #{$ktb-tech-navy};
+  --ktb-tech-navy-hover: #{$ktb-tech-navy-hover};
+  --ktb-tech-sky: #{$ktb-tech-sky};
+
+  // Vapor gray ramp (light theme: 000 = white → 950 = near-black)
+  --vapor-gray-000: #{$vapor-gray-000};
+  --vapor-gray-050: #{$vapor-gray-050};
+  --vapor-gray-100: #{$vapor-gray-100};
+  --vapor-gray-200: #{$vapor-gray-200};
+  --vapor-gray-300: #{$vapor-gray-300};
+  --vapor-gray-400: #{$vapor-gray-400};
+  --vapor-gray-500: #{$vapor-gray-500};
+  --vapor-gray-600: #{$vapor-gray-600};
+  --vapor-gray-700: #{$vapor-gray-700};
+  --vapor-gray-800: #{$vapor-gray-800};
+  --vapor-gray-900: #{$vapor-gray-900};
+  --vapor-gray-950: #{$vapor-gray-950};
+
+  // Semantic
+  --vapor-text-danger: #{$vapor-text-danger};
+  --vapor-text-success: #{$vapor-text-success};
+  --vapor-text-warning: #{$vapor-text-warning};
+  --vapor-text-primary: #{$vapor-text-primary};
+
+  // Redesign tokens (docs/superpowers/plans/2026-11-17-redesign-roadmap.md)
+  --de-bg: #ffffff;
+  --de-surface: #f5f6f8;
+  --de-ink: #17191e;
+  --de-sub: #4e5564;
+  --de-hint: #8b91a0;
+  --de-faint: #c3c7d1;
+  --de-line: #e9ebf0;
+  --de-hover: #f4f6f9;
+  // 회색 상자(--de-surface) 위에 뜨는 면(필터 칩)과 그 위에 올렸을 때, 탭 · 세그먼트에서 고른 칸.
+  // 밝게는 흰색 그대로. 어둡게는 상자보다 밝아야 떠 보인다(2026-12-03 메인 화면 진단 7번)
+  --de-raised: #ffffff;
+  --de-raised-hover: #f4f6f9;
+  --de-selected: #ffffff;
+  --de-blue: #0043ff;
+  --de-blue-fill: #0043ff;
+  --de-blue-soft: #eaf0ff;
+  --de-orange: #e8590c;
+  --de-green: #087a53; // 영문 화면 "Free" 글자(흰 바탕 5.4 : 1). 시안 B 문서의 --c-meetup
+  --de-orange-soft: #fff1e6;
+  --de-red: #f04452;
+  --de-red-text: #d92d3b; // 작은 글자용 빨강(흰 바탕 4.78:1). --de-red는 3.71:1이라 글자에 쓰지 않는다
+  --de-navy: #000040;
+  --de-sun: #e5484d;
+  --de-sat: #2f6fed;
+  --de-thumb-bg: #eef0f5;
+  --de-thumb-fg: #b9bdcb;
+  --de-shadow: 0 8px 28px rgba(23, 25, 30, 0.12);
+  --de-holo: linear-gradient(100deg, #ffd6f0, #c9f3ff, #d9ffd9, #fff3b8, #ffd6f0);
+  --de-holo-ink: #15171c;
+  --de-prose-fg: #2b2d36;
+  --de-prose-border: #e1e1e8;
+  --de-prose-th: #f7f7fa;
+  --de-prose-accent: #0043ff;
+  --de-prose-muted: #6c6e7e;
+  // Programmer Humor(/humor, 시안 2026-12-02-dev-humor 의 --ph-*). 로고 글자 · 작은 이미지 뒤 점 무늬 ·
+  // 파란 안내 상자의 글자 · 알림 바탕 · 이미지 위에 얹는 반투명 단추 · 아무거나 단추 안 R 글쇠
+  --de-logo: #313234;
+  --de-dot: #dfe3ec;
+  --de-note: #1c3fc4;
+  --de-toast: #17191e;
+  --de-glass: rgba(255, 255, 255, 0.92);
+  --de-kbd-bg: rgba(255, 255, 255, 0.16);
+  --de-kbd-fg: rgba(255, 255, 255, 0.8);
+}
+
+// ============================================================
+// DARK THEME — Wanted Design System palette
+// Extracted from Figma file qQPdpnglONbuWul4cvodyj, node 15625:32983
+// (Color → Semantic → Dark). Replaces the older "invert light scale"
+// approach which caused tokens like vapor-gray-950 to flip to white
+// and break components that expected a stable dark surface.
+// ============================================================
+html[data-theme='dark'] {
+  // 없으면 어두운 화면에서도 스크롤바가 흰색으로 그려진다
+  color-scheme: dark;
+
+  // KTB brand — brand blue stays for light/dark identity, but the
+  // dark variant uses the brighter Wanted primary-normal for legibility.
+  --ktb-tech-blue: #{$wanted-dark-primary-normal};      // #3385FF (was #0043FF)
+  --ktb-tech-navy: #{$ktb-tech-navy};
+  --ktb-tech-navy-hover: #{$wanted-dark-primary-strong}; // #1A75FF
+  --ktb-tech-sky: #{$ktb-tech-sky};
+
+  // Vapor gray ramp — explicit dark values (NOT inverted from light).
+  // 000–050: page + elevated surfaces. 100–300: subtle dividers / borders.
+  // 400: hover border. 500–950: text scale from disabled → strongest.
+  --vapor-gray-000: #{$wanted-dark-bg-base};            // page bg              #1B1C1E
+  --vapor-gray-050: #{$wanted-dark-bg-elevated};        // alt surface          #212225
+  --vapor-gray-100: #{$wanted-dark-line-alt};           // placeholder bg       #2E2F33
+  --vapor-gray-200: #{$wanted-dark-line-neutral};       // subtle divider       #333438
+  --vapor-gray-300: #{$wanted-dark-line-solid};         // standard border      #37383C
+  --vapor-gray-400: #{$wanted-dark-interaction-inactive}; // border hover       #5A5C63
+  --vapor-gray-500: #{$wanted-dark-label-disable};      // icon, placeholder    #989BA2
+  --vapor-gray-600: #{$wanted-dark-label-alternative};  // hint text            #AEB0B6
+  --vapor-gray-700: #{$wanted-dark-label-neutral};      // secondary on alt     #C2C4C8
+  --vapor-gray-800: #{$wanted-dark-label-normal};       // secondary text       #F7F7F8
+  --vapor-gray-900: #{$wanted-dark-label-strong};       // body, heading        #FFFFFF
+  --vapor-gray-950: #{$wanted-dark-label-strong};       // strongest emphasis   #FFFFFF
+
+  // Semantic — Wanted status colors (brighter, more saturated for dark legibility)
+  --vapor-text-danger: #{$wanted-dark-status-negative};   // #FF6363
+  --vapor-text-success: #{$wanted-dark-status-positive};  // #1ED45A
+  --vapor-text-warning: #{$wanted-dark-status-cautionary}; // #FFA938
+  --vapor-text-primary: #{$wanted-dark-primary-normal};   // #3385FF
+
+  // Redesign tokens (docs/superpowers/plans/2026-11-17-redesign-roadmap.md)
+  --de-bg: #0f1115;
+  --de-surface: #171a20;
+  --de-ink: #f2f4f7;
+  --de-sub: #b7bdc9;
+  --de-hint: #7d8493;
+  --de-faint: #4a505c;
+  --de-line: #30353f; // 바탕보다 1.54 : 1. 예전 #252932(1.30 : 1)는 상자 테두리 · 구분선이 잘 안 보였다(진단 7번)
+  --de-hover: #181b22;
+  --de-raised: #262b35; // 상자(#171a20)보다 1.23 : 1 밝게. 예전에는 칩이 --de-bg 라 상자보다 어두워 꺼져 보였다
+  --de-raised-hover: #2e3440;
+  --de-selected: #30353f; // 탭 틀(#171a20)보다 1.42 : 1, 글자 11.2 : 1
+  --de-blue: #5b86ff;
+  --de-blue-fill: #2f5fff;
+  --de-blue-soft: #16234a;
+  --de-orange: #ff8f52;
+  --de-green: #4cc38a; // 어두운 바탕 8.5 : 1
+  --de-orange-soft: #38220f;
+  --de-red: #ff6b76;
+  --de-red-text: #ff6b76; // 어두운 바탕 6.85:1
+  --de-navy: #000040;
+  --de-sun: #ff7a80;
+  --de-sat: #7aa2ff;
+  --de-thumb-bg: #1c2028;
+  --de-thumb-fg: #3a404c;
+  --de-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  --de-holo: linear-gradient(100deg, #ffd6f0, #c9f3ff, #d9ffd9, #fff3b8, #ffd6f0);
+  --de-holo-ink: #15171c;
+  --de-prose-fg: #cfd4de;
+  --de-prose-border: #2b303a;
+  --de-prose-th: #171a20;
+  --de-prose-accent: #7aa2ff;
+  --de-prose-muted: #8d94a3;
+  --de-logo: #f2f4f7;
+  --de-dot: #2a303b;
+  --de-note: #b3c6ff;
+  --de-toast: #2b303b;
+  --de-glass: rgba(27, 31, 39, 0.92);
+  --de-kbd-bg: rgba(15, 17, 21, 0.1);
+  --de-kbd-fg: rgba(15, 17, 21, 0.62);
+}

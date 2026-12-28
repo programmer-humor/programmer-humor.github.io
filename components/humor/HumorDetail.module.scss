@@ -1,0 +1,378 @@
+@import '~styles/_variables.scss';
+@import '~styles/_mixin.scss';
+
+// 크게 보기(시안 ph-base.css 의 .crumb · .detail · .shot · .info · .detail-more · .shelf__head · .rail · .card)
+
+.crumb {
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--de-hint);
+
+  a:hover {
+    color: var(--de-ink);
+  }
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 44px;
+  align-items: start;
+  padding-top: 18px;
+
+  &__media {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    justify-items: center;
+    min-width: 0;
+  }
+
+  @include de-mobile {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-top: 12px;
+  }
+}
+
+.shot {
+  position: relative;
+  max-width: 100%;
+  border: 1px solid var(--de-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--de-thumb-bg);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &.is-small {
+    padding: 44px 56px;
+    background: var(--de-thumb-bg)
+      radial-gradient(circle, var(--de-dot) 1px, transparent 1.4px) 0 0 / 12px
+      12px;
+
+    img {
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(23, 25, 30, 0.16);
+    }
+  }
+
+  i {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: rgba(15, 17, 21, 0.72);
+    color: #fff;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  &__error {
+    padding: 80px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--de-hint);
+    text-align: center;
+  }
+
+  @include de-mobile {
+    &.is-small {
+      padding: 30px 26px;
+    }
+  }
+}
+
+.info {
+  position: sticky;
+  top: 20px;
+  min-width: 0;
+
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.32;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  &__when {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--de-hint);
+  }
+
+  &__desc {
+    margin: 18px 0 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: var(--de-prose-fg);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  &__chips {
+    margin-top: 18px;
+  }
+
+  &__src {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--de-hint);
+    overflow-wrap: anywhere;
+  }
+
+  &__acts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  @include de-mobile {
+    position: static;
+
+    h1 {
+      font-size: 23px;
+    }
+  }
+}
+
+// ── 같은 주제 ──
+.more {
+  padding-top: 44px;
+}
+
+.shelf {
+  &__head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+    margin-bottom: 14px;
+
+    h2 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    em {
+      font-style: normal;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--de-hint);
+    }
+  }
+
+  &__all {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 2px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--de-sub);
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--de-blue);
+    }
+  }
+
+  &__arrows {
+    margin-left: 8px;
+    display: flex;
+    gap: 6px;
+    align-self: center;
+
+    button {
+      @include de-button-reset;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--de-line);
+      color: var(--de-sub);
+      display: grid;
+      place-items: center;
+
+      &:hover {
+        background: var(--de-hover);
+      }
+    }
+  }
+
+  @include de-mobile {
+    &__head h2 {
+      font-size: 19px;
+    }
+
+    &__arrows {
+      display: none;
+    }
+  }
+}
+
+.rail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  padding: 2px 0 6px;
+  scroll-behavior: smooth;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  > a {
+    flex: 0 0 258px;
+    scroll-snap-align: start;
+  }
+
+  // 마우스로 끄는 동안 · 맞춰 서는 동안: 붙기 · 부드러운 이동을 끈다
+  &.is-settling {
+    scroll-snap-type: none;
+  }
+
+  &.is-dragging {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    cursor: grabbing;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  @include de-mobile {
+    margin: 0 calc(var(--gutter) * -1);
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+    gap: 12px;
+    scroll-padding-left: var(--gutter);
+
+    > a {
+      flex-basis: 220px;
+    }
+  }
+
+  @include de-reduced-motion {
+    scroll-behavior: auto;
+  }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--de-line);
+  border-radius: 12px;
+  background: var(--de-bg);
+  overflow: hidden;
+  transition: background 0.15s, box-shadow 0.2s, transform 0.2s;
+
+  &:hover {
+    background: var(--de-hover);
+    box-shadow: var(--de-shadow);
+    transform: translateY(-2px);
+  }
+
+  &__thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    background: var(--de-thumb-bg);
+    overflow: hidden;
+    border-bottom: 1px solid var(--de-line);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      -webkit-user-drag: none;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    padding: 12px 14px 14px;
+  }
+
+  &__title {
+    min-height: 2.8em;
+    font-size: 15.5px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  &__chips {
+    margin-top: auto;
+  }
+
+  @include de-mobile {
+    &__title {
+      font-size: 14.5px;
+    }
+
+    &__body {
+      padding: 10px 11px 12px;
+    }
+  }
+
+  @include de-reduced-motion {
+    transition: none;
+  }
+}
+
+.badge {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: rgba(15, 17, 21, 0.72);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  backdrop-filter: blur(4px);
+
+  svg {
+    width: 12px;
+    height: 12px;
+  }
+}

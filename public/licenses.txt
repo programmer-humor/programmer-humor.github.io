@@ -1,0 +1,5 @@
+/humor 의 "PROGRAMMER HUMOR" 로고는 Montserrat ExtraBold(800)의 글자 모양을 도형(SVG)으로 옮긴 것입니다.
+글꼴 파일은 싣지 않습니다(components/humor/HumorLogo.tsx).
+  Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+  This Font Software is licensed under the SIL Open Font License, Version 1.1.
+  https://openfontlicense.org

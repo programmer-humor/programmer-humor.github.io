@@ -1,0 +1,930 @@
+@import '~styles/_variables.scss';
+@import '~styles/_mixin.scss';
+
+// 시안 m06-one.html(지침서 진단 다섯 곳 fx1~fx5 를 모두 켠 판) + ph-base.css 의 .shell · .side · .tag 를 옮긴 것
+
+// ── 왼쪽 주제 목록 + 본문 ──
+.shell {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding-top: 26px;
+
+  &__main {
+    min-width: 0;
+  }
+
+  // 휴대폰에서도 주제 알약 줄과 이미지 사이를 32px 띄운다(시안 m06 의 .fx3 .shell 이 좁은 폭에서도 남는다)
+  @include de-mobile {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 12px;
+  }
+}
+
+.side {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &__label {
+    display: block;
+    margin: 4px 0 6px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--de-hint);
+  }
+
+  &__list {
+    display: grid;
+    gap: 1px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  // 휴대폰: 옆으로 미는 알약 줄
+  @include de-mobile {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+
+    &__label {
+      display: none;
+    }
+
+    &__list {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin: 0 calc(var(--gutter) * -1);
+      padding: 2px var(--gutter) 14px;
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        #000 calc(100% - 30px),
+        transparent
+      );
+      mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      li {
+        flex: none;
+      }
+    }
+  }
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--de-sub);
+  white-space: nowrap;
+  transition: background-color 0.12s, color 0.12s;
+
+  em {
+    margin-left: auto;
+    font-style: normal;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--de-hint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &:hover {
+    background: var(--de-hover);
+    color: var(--de-ink);
+  }
+
+  &.on {
+    background: var(--de-surface);
+    color: var(--de-ink);
+    font-weight: 700;
+
+    em {
+      color: var(--de-sub);
+    }
+  }
+
+  @include de-mobile {
+    width: auto;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: var(--de-surface);
+    font-size: 14px;
+
+    em {
+      margin-left: 0;
+      font-size: 12px;
+    }
+
+    &.on {
+      background: var(--de-ink);
+      color: var(--de-bg);
+
+      em {
+        color: color-mix(in srgb, var(--de-bg) 62%, transparent);
+      }
+    }
+  }
+
+  @include de-reduced-motion {
+    transition: none;
+  }
+}
+
+// ── 넘겨 보기: 가운데 이미지 틀 + 오른쪽 글 칸 ──
+.viewer {
+  --frame: clamp(420px, calc(100vh - 236px), 640px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 312px;
+  gap: 28px;
+  align-items: start;
+
+  @media (max-width: 1040px) {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 22px;
+  }
+
+  @include de-mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+.empty {
+  padding: 80px 0 40px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--de-sub);
+  text-align: center;
+}
+
+// ── 이미지 틀: 높이를 고정해 넘길 때 흔들리지 않게 ──
+.stage {
+  position: relative;
+  height: var(--frame);
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid var(--de-line);
+  background: var(--de-thumb-bg);
+  overflow: hidden;
+  touch-action: pan-y;
+
+  &__img {
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 2px 14px rgba(23, 25, 30, 0.1),
+      0 0 0 1px rgba(23, 25, 30, 0.06);
+    background: #fff;
+    animation: humor-pop 0.22s ease-out;
+    -webkit-user-drag: none;
+  }
+
+  &[data-dir='1'] &__img {
+    animation: humor-slide-next 0.22s ease-out;
+  }
+
+  &[data-dir='-1'] &__img {
+    animation: humor-slide-prev 0.22s ease-out;
+  }
+
+  // 가로나 세로가 틀에 닿으면 카드 모양(둥근 모서리 · 그림자)을 벗긴다
+  &.is-flush &__img {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  &.is-loading &__img {
+    opacity: 0.55;
+    animation: none;
+  }
+
+  // 작은 이미지: 늘리지 않고 점 무늬 위 가운데에
+  &.is-small {
+    padding: 18px;
+    background: var(--de-thumb-bg)
+      radial-gradient(circle, var(--de-dot) 1px, transparent 1.4px) 0 0 / 12px
+      12px;
+  }
+
+  &.is-small &__img {
+    box-shadow: 0 6px 22px rgba(23, 25, 30, 0.18);
+  }
+
+  // 긴 세로 이미지: 글자가 읽히는 폭으로 두고 아래를 접는다
+  &.is-tall {
+    place-items: start center;
+  }
+
+  &.is-tall &__img {
+    max-height: none;
+  }
+
+  &.is-tall::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 150px;
+    background: linear-gradient(
+      color-mix(in srgb, var(--de-thumb-bg) 0%, transparent),
+      var(--de-thumb-bg) 82%
+    );
+    pointer-events: none;
+  }
+
+  &.is-tall.open {
+    height: auto;
+  }
+
+  &.is-tall.open::after {
+    display: none;
+  }
+
+  &.is-multi {
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  &.is-multi.is-dragging {
+    cursor: grabbing;
+  }
+
+  &__error {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--de-hint);
+  }
+
+  &__expand {
+    @include de-button-reset;
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    z-index: 2;
+    transform: translateX(-50%);
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--de-ink);
+    color: var(--de-bg);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: var(--de-shadow);
+  }
+
+  // 오른쪽 위 "크게 보기"
+  &__zoom {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    z-index: 3;
+    height: 34px;
+    padding: 0 12px 0 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--de-glass);
+    color: var(--de-ink);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 0 0 1px var(--de-line);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    &:hover {
+      background: var(--de-raised);
+    }
+  }
+
+  // 여러 장: 왼쪽 위 "1 / 3", 아래 점, 좌우 동그란 단추(늘 보인다)
+  &__n {
+    position: absolute;
+    left: 14px;
+    top: 16px;
+    z-index: 2;
+    padding: 5px 9px;
+    border-radius: 8px;
+    background: rgba(15, 17, 21, 0.72);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__dots {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    z-index: 3;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2px;
+    padding: 3px 6px;
+    border-radius: 999px;
+    background: var(--de-glass);
+    box-shadow: 0 0 0 1px var(--de-line);
+
+    button {
+      @include de-button-reset;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+    }
+
+    i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--de-faint);
+    }
+
+    [aria-current='true'] i {
+      background: var(--de-ink);
+    }
+  }
+
+  &.is-tall:not(.open) &__dots {
+    bottom: 68px;
+  }
+
+  &__go {
+    @include de-button-reset;
+    position: absolute;
+    top: 50%;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    border-radius: 50%;
+    background: var(--de-raised);
+    color: var(--de-ink);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 10px rgba(23, 25, 30, 0.18), 0 0 0 1px var(--de-line);
+    transition: transform 0.15s, opacity 0.15s;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      transform: scale(1.06);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+
+    &:disabled {
+      opacity: 0.38;
+      pointer-events: none;
+      box-shadow: 0 0 0 1px var(--de-line);
+    }
+
+    &--prev {
+      left: 12px;
+    }
+
+    &--next {
+      right: 12px;
+    }
+  }
+
+  @include de-mobile {
+    height: auto;
+    grid-template-rows: auto;
+    min-height: 200px;
+    max-height: none;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+
+    &__img {
+      max-height: none;
+      max-width: 100%;
+      // 이미지가 뜨기 전에도 자리를 잡는다(Stage.tsx 의 --img-w). 모르면 예전처럼 auto
+      width: var(--img-w, auto);
+    }
+
+    &.is-tall:not(.open) {
+      max-height: 470px;
+    }
+
+    &.is-small {
+      padding: 36px 20px;
+    }
+
+    &__go {
+      width: 40px;
+      height: 40px;
+      margin-top: -20px;
+
+      &--prev {
+        left: 8px;
+      }
+
+      &--next {
+        right: 8px;
+      }
+    }
+
+    &__zoom {
+      height: 36px;
+      right: 10px;
+      top: 10px;
+    }
+  }
+
+  @include de-reduced-motion {
+    &__img,
+    &[data-dir] &__img {
+      animation: none;
+    }
+  }
+}
+
+@keyframes humor-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes humor-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes humor-slide-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ── 글 칸: 제목 → 설명 → 주제 → 출처, 단추 줄은 틀 아래 끝에 붙박는다 ──
+.pane {
+  min-width: 0;
+
+  @media (min-width: 861px) {
+    display: flex;
+    flex-direction: column;
+    min-height: var(--frame);
+  }
+
+  h1 {
+    margin: 16px 0 0;
+    font-size: 23px;
+    line-height: 1.34;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  &__desc {
+    margin: 12px 0 0;
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: var(--de-prose-fg);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+
+    // 아주 길 때: 넘는 줄만큼 접는다(줄 수는 스크립트가 정한다)
+    &.is-clamped {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  &__more {
+    @include de-button-reset;
+    align-self: flex-start;
+    margin-top: 4px;
+    min-height: 28px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--de-sub);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--de-blue);
+    }
+  }
+
+  &__src {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--de-hint);
+    overflow-wrap: anywhere;
+  }
+
+  &__bottom {
+    @media (min-width: 861px) {
+      margin-top: auto;
+      padding-top: 18px;
+    }
+  }
+
+  &__acts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  &__nav {
+    margin-top: 18px;
+  }
+
+  @include de-mobile {
+    h1 {
+      font-size: 21px;
+    }
+
+    &__more {
+      min-height: 40px;
+    }
+
+    &__acts {
+      margin-top: 18px;
+    }
+  }
+}
+
+.chips {
+  margin-top: 16px;
+}
+
+// 다시 왔을 때: "지난번 N번째까지 봤어요 · 처음부터"
+.resume {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--de-blue-soft);
+  color: var(--de-note);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: keep-all;
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  a {
+    margin-left: auto;
+    flex: none;
+    min-height: 28px;
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+// ── 대기 줄: 범위 이름 · 35 / 43 · N장 남았어요 · 진행 띠 · 썸네일(앞 2 · 뒤 12) ──
+.queue {
+  margin-top: 22px;
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    em {
+      margin-left: auto;
+      font-style: normal;
+      font-size: 13px;
+      color: var(--de-hint);
+    }
+  }
+
+  &__pos {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+
+    span {
+      font-weight: 600;
+      color: var(--de-hint);
+    }
+  }
+}
+
+.track {
+  height: 4px;
+  margin: 0 0 12px;
+  border-radius: 4px;
+  background: var(--de-line);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    min-width: 6px;
+    border-radius: 4px;
+    background: var(--de-ink);
+    transition: width 0.3s;
+  }
+
+  @include de-reduced-motion {
+    span {
+      transition: none;
+    }
+  }
+}
+
+.strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 4px 6px;
+  margin: 0 -4px;
+  scroll-snap-type: x proximity;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // 마우스로 끄는 동안: 붙기를 끄고 손을 따라가게
+  &.is-dragging {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+    cursor: grabbing;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  a {
+    position: relative;
+    flex: 0 0 84px;
+    height: 63px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--de-thumb-bg);
+    box-shadow: 0 0 0 1px var(--de-line);
+    scroll-snap-align: center;
+    transition: transform 0.15s;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &.seen img {
+      opacity: 0.42;
+      filter: grayscale(0.5);
+    }
+
+    &.on {
+      box-shadow: 0 0 0 2px var(--de-bg), 0 0 0 4px var(--de-ink);
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    font-size: 0;
+    color: transparent;
+    -webkit-user-drag: none;
+  }
+
+  i {
+    position: absolute;
+    left: 4px;
+    bottom: 4px;
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: rgba(15, 17, 21, 0.72);
+    color: #fff;
+    font-style: normal;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @include de-mobile {
+    a {
+      flex-basis: 72px;
+      height: 54px;
+    }
+  }
+}
+
+// ── 전체 목록: 15개씩, 본 것은 제목 뒤에 체크 ──
+.index {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--de-line);
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+
+    h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    em {
+      font-style: normal;
+      font-size: 13px;
+      color: var(--de-hint);
+    }
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 3;
+    column-gap: 28px;
+    column-fill: balance;
+  }
+
+  li {
+    break-inside: avoid;
+  }
+
+  a {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    margin: 0 -8px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--de-sub);
+    word-break: keep-all;
+
+    &:hover {
+      background: var(--de-hover);
+      color: var(--de-ink);
+    }
+
+    &.seen {
+      color: var(--de-hint);
+    }
+
+    &.on {
+      color: var(--de-blue);
+      font-weight: 700;
+    }
+
+    i {
+      flex: none;
+      min-width: 20px;
+      font-style: normal;
+      font-size: 12px;
+      color: var(--de-faint);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    svg {
+      flex: none;
+      align-self: center;
+      width: 13px;
+      height: 13px;
+      margin-left: -2px;
+      color: var(--de-faint);
+    }
+  }
+
+  @media (max-width: 1040px) {
+    ol {
+      columns: 2;
+    }
+  }
+
+  @include de-mobile {
+    ol {
+      columns: 1;
+    }
+
+    a {
+      padding: 9px 8px;
+      font-size: 14px;
+    }
+  }
+}
+
+// 쪽 번호(Dev Event HostPager 모양)
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 24px;
+
+  button {
+    @include de-button-reset;
+    display: grid;
+    place-items: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 4px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--de-sub);
+    font-variant-numeric: tabular-nums;
+
+    &:hover {
+      background: var(--de-surface);
+    }
+
+    &.on {
+      background: var(--de-ink);
+      color: var(--de-bg);
+    }
+
+    &:disabled {
+      color: var(--de-faint);
+      pointer-events: none;
+    }
+  }
+}
