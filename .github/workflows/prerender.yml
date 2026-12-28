@@ -4,7 +4,7 @@ name: Prerender & Deploy
 
 on:
   push:
-    branches: [dev/init, main]
+    branches: [main]
   schedule:
     - cron: '0 18 * * *'   # 매일 KST 03:00 — API 에 새로 등록된 유머 반영
   workflow_dispatch:
