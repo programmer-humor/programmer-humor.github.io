@@ -1,0 +1,164 @@
+@import '~styles/_variables.scss';
+@import '~styles/_mixin.scss';
+
+// 넘겨 보기 · 크게 보기가 함께 쓰는 것(시안 ph-base.css 의 .container · .chips · .chip · .act · .info__nav)
+
+// 폭 1120px, 좌우 여백은 HumorLayout 의 --gutter(20px, 360px 이하 16px)
+.container {
+  max-width: $de-max-width;
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--de-surface);
+  color: var(--de-sub);
+  font-size: 12px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+a.chip:hover {
+  background: var(--de-blue-soft);
+  color: var(--de-blue);
+}
+
+// 웃겼어요 · 링크 복사
+.act {
+  @include de-button-reset;
+  height: 48px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, transform 0.1s;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &--lol {
+    background: var(--de-blue-soft);
+    color: var(--de-blue);
+
+    &[aria-pressed='true'] {
+      background: var(--de-blue-fill);
+      color: #fff;
+    }
+  }
+
+  &--share {
+    box-shadow: inset 0 0 0 1px var(--de-line);
+    color: var(--de-sub);
+
+    &:hover {
+      background: var(--de-hover);
+    }
+  }
+
+  // 넘겨 보기의 글 칸에서는 조금 낮게
+  &--compact {
+    height: 44px;
+    font-size: 14.5px;
+  }
+
+  @include de-reduced-motion {
+    transition: none;
+  }
+}
+
+// 이전 · 아무거나 · 다음. "다음"만 검게 채운다
+.nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--de-line);
+
+  a,
+  button,
+  span {
+    @include de-button-reset;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--de-surface);
+    color: var(--de-sub);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s;
+
+    &:hover {
+      background: var(--de-ink);
+      color: var(--de-bg);
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .off {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .next,
+  .next:hover {
+    background: var(--de-ink);
+    color: var(--de-bg);
+  }
+
+  .next:hover {
+    opacity: 0.86;
+  }
+
+  &--viewer {
+    margin-top: 18px;
+
+    @include de-mobile {
+      a,
+      button,
+      span {
+        height: 48px;
+        font-size: 14.5px;
+      }
+    }
+  }
+
+  @include de-reduced-motion {
+    a,
+    button,
+    span {
+      transition: none;
+    }
+  }
+}

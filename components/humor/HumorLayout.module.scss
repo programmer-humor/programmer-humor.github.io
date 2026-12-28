@@ -1,0 +1,323 @@
+@import '~styles/_variables.scss';
+@import '~styles/_mixin.scss';
+
+// 시안 ph-base.css 의 틀(body · .container · .header · .footer · .toast). 색은 --de-* 만 쓴다
+
+.root {
+  --gutter: 20px;
+  --headh: 64px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--de-bg);
+  color: var(--de-ink);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+
+  :global(:focus-visible) {
+    outline: 2px solid var(--de-blue);
+    outline-offset: 2px;
+  }
+
+  @include de-mobile {
+    --headh: 56px;
+  }
+
+  @include de-narrow {
+    --gutter: 16px;
+  }
+}
+
+.main {
+  flex: 1 0 auto;
+}
+
+.container {
+  max-width: $de-max-width;
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+// ── 머리띠: 64px, 아래 1px 줄. 메뉴 없음 ──
+.header {
+  position: relative;
+  z-index: 50;
+  border-bottom: 1px solid var(--de-line);
+  background: var(--de-bg);
+
+  &__inner {
+    height: var(--headh);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &__right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  @include de-mobile {
+    // 360px 에서도 로고 · 언어 · 테마 · 아무거나가 한 줄에 들어가게 사이를 좁힌다
+    &__inner {
+      gap: 8px;
+    }
+
+    &__right {
+      gap: 2px;
+    }
+  }
+}
+
+// 로고: 글자 높이(0.7em)의 도형이라 font-size 로 크기를 정한다. 시안 .logo 17px · 휴대폰 14.5px · 360px 13.5px · 푸터 15px
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--de-logo);
+
+  &__mark {
+    display: block;
+    height: 0.7em;
+    width: auto;
+    // 위아래 반 줄씩 비워 글자 줄 높이(1em)의 칸을 만든다(시안의 글자 로고와 같은 자리)
+    margin: 0.15em 0;
+  }
+
+  &--footer {
+    align-self: flex-start;
+    font-size: 15px;
+  }
+
+  @include de-mobile {
+    font-size: 14.5px;
+
+    &--footer {
+      font-size: 15px;
+    }
+  }
+
+  @include de-narrow {
+    font-size: 13.5px;
+  }
+}
+
+// 언어 단추 둘(지금 언어가 켜진 모양). 휴대폰에서는 KO · EN
+.lang {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--de-surface);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--de-hint);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover {
+      color: var(--de-ink);
+    }
+
+    &.on {
+      background: var(--de-raised);
+      color: var(--de-ink);
+      box-shadow: 0 1px 3px rgba(23, 25, 30, 0.12);
+    }
+  }
+
+  .abbr {
+    display: none;
+  }
+
+  @include de-mobile {
+    .full {
+      display: none;
+    }
+
+    .abbr {
+      display: inline;
+    }
+
+    a {
+      padding: 0 7px;
+    }
+  }
+}
+
+.theme {
+  flex: none;
+
+  @include de-mobile {
+    width: 36px;
+  }
+}
+
+// 아무거나(Dev Event 로그인 단추 자리). 휴대폰에서는 아이콘만
+.random {
+  @include de-button-reset;
+  height: 40px;
+  padding: 0 16px 0 13px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  color: var(--de-bg);
+  background: var(--de-ink);
+  transition: opacity 0.15s, transform 0.1s;
+
+  &:hover {
+    opacity: 0.86;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  kbd {
+    margin-left: 2px;
+    padding: 3px 5px;
+    border-radius: 5px;
+    font: 700 11px/1 $de-mono;
+    background: var(--de-kbd-bg);
+    color: var(--de-kbd-fg);
+  }
+
+  @include de-mobile {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+
+    span,
+    kbd {
+      display: none;
+    }
+  }
+}
+
+// ── 푸터: 로고 + 한 줄 소개 + 권리 안내 + 언어 단추. Dev Event 메뉴 · 약관 링크 없음 ──
+.footer {
+  margin-top: 72px;
+  border-top: 1px solid var(--de-line);
+
+  &__inner {
+    padding-top: 32px;
+    padding-bottom: 44px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  &__column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__desc {
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    color: var(--de-sub);
+    word-break: keep-all;
+  }
+
+  &__copyright {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--de-hint);
+    word-break: keep-all;
+  }
+
+  &__row {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__link {
+    font-size: 12.5px;
+    color: var(--de-sub);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @include de-mobile {
+    margin-top: 52px;
+
+    &__inner {
+      flex-direction: column;
+    }
+
+    &__row {
+      margin-left: 0;
+    }
+  }
+}
+
+// ── 알림: 아래 가운데 ──
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px 12px 14px;
+  border-radius: 12px;
+  background: var(--de-toast);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--de-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.2s, transform 0.2s;
+
+  &.on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: #7dffb0;
+  }
+
+  @include de-reduced-motion {
+    transition: none;
+  }
+}

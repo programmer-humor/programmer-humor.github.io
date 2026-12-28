@@ -1,0 +1,68 @@
+// ========================================
+// KTB / Vapor design tokens (DESIGN.md — light theme)
+// ========================================
+
+// KTB brand
+$ktb-tech-blue: #0043ff;
+$ktb-tech-navy: #000040;
+$ktb-tech-navy-hover: #0238D1;
+$ktb-tech-sky: #78CDFF;
+
+// Vapor gray ramp (light)
+$vapor-gray-000: #ffffff;
+$vapor-gray-050: #F7F7FA;
+$vapor-gray-100: #F0F0F5;
+$vapor-gray-200: #E8E8EE;
+$vapor-gray-300: #E1E1E8;
+$vapor-gray-400: #CDCED6;
+$vapor-gray-500: #8C8F9F;
+$vapor-gray-600: #6C6E7E;
+$vapor-gray-700: #525463;
+$vapor-gray-800: #3E404C;
+$vapor-gray-900: #2B2D36;
+$vapor-gray-950: #252730;
+
+// Semantic
+$vapor-text-danger: #D91C29;
+$vapor-text-success: #08785E;
+$vapor-text-warning: #B45209;
+$vapor-text-primary: #1D6CE0;
+
+// ========================================
+// Wanted Design System — Dark Mode tokens
+// Extracted from Figma file qQPdpnglONbuWul4cvodyj, node 15625:32983
+// (Color → Semantic → Dark frame). These power the dark palette in Theme.scss
+// instead of inverting the light Vapor scale, which produced unreliable contrast.
+// ========================================
+
+// Background — page canvas + elevated surfaces
+$wanted-dark-bg-base:           #1B1C1E;   // background-normal-normal (page bg)
+$wanted-dark-bg-alt:            #0F0F10;   // background-normal-alternative (deepest)
+$wanted-dark-bg-elevated:       #212225;   // background-elevated-normal (cards, modals)
+$wanted-dark-bg-elevated-alt:   #141415;   // background-elevated-alternative
+
+// Line — borders and dividers
+$wanted-dark-line-solid:        #37383C;   // line-solid-normal (standard 1px border)
+$wanted-dark-line-neutral:      #333438;   // line-solid-neutral
+$wanted-dark-line-alt:          #2E2F33;   // line-solid-alternative (subtle)
+
+// Interaction — disabled/inactive states
+$wanted-dark-interaction-inactive: #5A5C63;
+$wanted-dark-interaction-disable:  #2E2F33;
+
+// Label — text colors (semantic)
+$wanted-dark-label-strong:      #FFFFFF;   // label-strong
+$wanted-dark-label-normal:      #F7F7F8;   // label-normal
+$wanted-dark-label-neutral:     #C2C4C8;   // label-neutral (base, 88% alpha in spec)
+$wanted-dark-label-alternative: #AEB0B6;   // label-alternative (base, 61% alpha in spec)
+$wanted-dark-label-disable:     #989BA2;   // label-disable (base, 16% alpha in spec)
+
+// Primary — brand blue scale for dark mode
+$wanted-dark-primary-normal:    #3385FF;   // primary-normal
+$wanted-dark-primary-strong:    #1A75FF;   // primary-strong
+$wanted-dark-primary-heavy:     #0066FF;   // primary-heavy
+
+// Status
+$wanted-dark-status-positive:   #1ED45A;
+$wanted-dark-status-cautionary: #FFA938;
+$wanted-dark-status-negative:   #FF6363;

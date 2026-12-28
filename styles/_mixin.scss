@@ -1,0 +1,286 @@
+// ========================================
+// 브레이크포인트
+// ========================================
+$tablet: 600px;
+
+// ========================================
+// 반응형 믹스인
+// ========================================
+@mixin mobile {
+  @media (max-width: #{$tablet}) {
+    @content;
+  }
+}
+
+// ========================================
+// 텍스트 믹스인
+// ========================================
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-multiline-ellipsis($lines: 2) {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+}
+
+// ========================================
+// 리디자인 공통 틀
+// ========================================
+@mixin de-mobile {
+  @media (max-width: 860px) {
+    @content;
+  }
+}
+
+@mixin de-container {
+  max-width: $de-max-width;
+  margin: 0 auto;
+  padding-left: $de-gutter;
+  padding-right: $de-gutter;
+
+  @media (max-width: 360px) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@mixin de-reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin de-button-reset {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@mixin de-focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--de-blue);
+    outline-offset: 2px;
+  }
+}
+
+@mixin de-press {
+  transition: transform 0.12s;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  @include de-reduced-motion {
+    transition: none;
+  }
+}
+
+@mixin de-chip {
+  @include de-button-reset;
+  @include de-focus-ring;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--de-surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--de-sub);
+  white-space: nowrap;
+
+  &:hover {
+    background: var(--de-line);
+  }
+}
+
+// 날짜 띠 14일, 좁은 창
+@mixin de-tablet {
+  @media (min-width: 621px) and (max-width: 860px) {
+    @content;
+  }
+}
+
+// 날짜 띠 10일
+@mixin de-phone-wide {
+  @media (min-width: 481px) and (max-width: 620px) {
+    @content;
+  }
+}
+
+// 날짜 띠 7일
+@mixin de-phone {
+  @media (max-width: 480px) {
+    @content;
+  }
+}
+
+@mixin de-narrow {
+  @media (max-width: 360px) {
+    @content;
+  }
+}
+
+// 마크다운 본문(renderDescription 결과). 행사 상세 본문과 주최자 소개가 함께 쓴다.
+// 색은 --de-prose-*. 그림 확대 커서처럼 화면마다 다른 것은 쓰는 쪽에서 더한다
+@mixin de-prose {
+  color: var(--de-prose-fg);
+  font-size: 16px;
+  line-height: 1.75;
+  // body의 anywhere는 min-content 폭에 반영돼 표 칸이 한 글자 폭으로 줄어든다. break-word로 덮어쓴다
+  overflow-wrap: break-word;
+
+  * {
+    margin: 0;
+  }
+
+  > * + * {
+    margin-top: 1em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-top: 2em;
+    line-height: 1.4;
+    letter-spacing: -0.012em;
+    color: var(--de-ink);
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-size: 16px;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.3em;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li + li,
+  li > ul,
+  li > ol {
+    margin-top: 0.4em;
+  }
+
+  a {
+    color: var(--de-prose-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    display: table;
+
+    @include de-mobile {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+
+  th,
+  td {
+    padding: 10px 14px;
+    border: 1px solid var(--de-prose-border);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--de-prose-th);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+
+    &:focus-visible {
+      outline: 2px solid var(--de-blue);
+      outline-offset: 2px;
+    }
+  }
+
+  iframe,
+  video {
+    max-width: 100%;
+  }
+
+  blockquote {
+    padding: 4px 0 4px 16px;
+    border-left: 3px solid var(--de-prose-border);
+    color: var(--de-prose-muted);
+  }
+
+  code {
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--de-prose-th);
+  }
+
+  pre {
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--de-prose-th);
+    overflow-x: auto;
+
+    code {
+      padding: 0;
+      background: none;
+    }
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--de-prose-border);
+    margin: 2em 0;
+  }
+}

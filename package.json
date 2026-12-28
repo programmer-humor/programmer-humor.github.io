@@ -1,12 +1,30 @@
 {
-  "name": "programmer-humor-feed",
+  "name": "programmer-humor",
   "private": true,
   "scripts": {
-    "build": "node scripts/prerender.mjs",
-    "build:local": "node scripts/prerender.mjs --local",
-    "preview": "python3 -m http.server 4173 -d dist"
+    "dev": "next dev -p 5000 --webpack",
+    "data": "node scripts/fetch-humor-data.js",
+    "build": "npm run data && next build --webpack && node scripts/postbuild.js && node scripts/verify-out.js",
+    "test": "jest",
+    "preview": "python3 -m http.server 4173 -d out"
   },
-  "engines": {
-    "node": ">=18"
+  "engines": { "node": ">=20.9" },
+  "dependencies": {
+    "classnames": "^2.5.1",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sass": "^1.109.0",
+    "swr": "^2.5.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "ts-jest": "^29.4.15",
+    "typescript": "5.9.3"
   }
 }

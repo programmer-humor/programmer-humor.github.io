@@ -153,3 +153,7 @@ fabric.properties
 dist/
 
 .DS_Store
+
+# 빌드가 API 에서 받아 적는 데이터
+/public/data/
+/build-data/
