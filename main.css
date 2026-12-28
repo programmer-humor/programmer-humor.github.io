@@ -1,0 +1,518 @@
+/* insane-design: baemin (2026-09-15) — 배달의민족 design.md 기준 전체 리디자인
+   방향성: 길거리 간판 키치 (극단) · 시그니처: 민트 간판 헤더 · 모션: 배민 표준(hover/active만) */
+
+/* ── 폰트 ──────────────────────────────────────────── */
+/* BM DOHYEON — SIL OFL 1.1. 헤드라인 전용, 15px 이하 사용 금지 */
+@font-face {
+    font-family: 'BM DOHYEON';
+    src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/BMDOHYEON.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ── 토큰 (design.md frontmatter 그대로) ─────────────── */
+:root {
+    /* brand */
+    --primary: oklch(0.88 0.18 178);
+    --primary-hover: oklch(0.69 0.13 184);
+    --primary-tint: oklch(0.97 0.05 178);
+    --mint-700: oklch(0.55 0.10 188);
+    --red: oklch(0.63 0.24 27);
+
+    /* neutrals — 순백·순흑 회피, 본화이트 디폴트 */
+    --bg-page: oklch(0.97 0.00 286);
+    --bg-surface: oklch(1.00 0 0);
+    --bg-subtle: oklch(0.96 0.00 286);
+    --bg-pressed: oklch(0.94 0.00 286);
+    --bg-inverse: oklch(0.18 0 0);
+    --fg-1: oklch(0.18 0 0);
+    --fg-2: oklch(0.34 0 0);
+    --fg-3: oklch(0.55 0 0);
+    --fg-4: oklch(0.71 0 0);
+    --border-1: oklch(0.94 0.00 286);
+    --border-2: oklch(0.87 0.00 286);
+    --border-strong: oklch(0.18 0 0);
+
+    /* type */
+    --font-display: 'BM DOHYEON', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    --font-body: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', Roboto, sans-serif;
+
+    /* spacing 4px base */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-7: 32px;
+    --space-8: 40px;
+    --space-9: 48px;
+
+    /* rounded */
+    --r-xs: 4px;
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 20px;
+    --r-pill: 9999px;
+
+    /* elevation — 4~8% 만. sticker 는 시그니처 자리에만 */
+    --shadow-1: 0 1px 2px oklch(0.18 0 0 / 0.04);
+    --shadow-2: 0 4px 12px oklch(0.18 0 0 / 0.06);
+    --shadow-3: 0 8px 24px oklch(0.18 0 0 / 0.08);
+    --shadow-sticker: 0 6px 0 oklch(0.18 0 0);
+
+    /* motion — 짧고 차분하게. spring 없음 */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+
+    /* Swiper 테마 변수 */
+    --swiper-theme-color: var(--fg-1);
+    --swiper-navigation-size: 18px;
+}
+
+/* ── 베이스 ────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--fg-1);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--space-5);
+}
+
+/* ── 헤더: 민트 간판 (시그니처) ─────────────────────── */
+/* 민트 풀블리드 위에 검정 윤곽선 흰 아크릴 판 — 길거리 간판 그 자체 */
+.main-header {
+    background-color: var(--primary);
+    color: var(--fg-1);
+    border-bottom: 2px solid var(--border-strong);
+}
+
+.main-header .container {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-7);
+    padding-bottom: calc(var(--space-7) + 6px); /* sticker 그림자 6px 여유 */
+}
+
+.signboard {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-4) var(--space-7);
+    background-color: var(--bg-surface);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-sticker);
+    transform: rotate(-1deg); /* 손으로 걸어둔 간판의 살짝 기운 느낌 */
+    transition: transform var(--dur-base) var(--ease-out);
+}
+
+.signboard:hover {
+    transform: rotate(0deg);
+}
+
+.main-header .site-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-align: center;
+}
+
+.main-header .site-title a {
+    color: var(--fg-1);
+    display: inline-block;
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.main-header .site-title a:active {
+    transform: scale(0.98);
+}
+
+.site-tagline {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fg-2);
+    letter-spacing: 0.02em;
+}
+
+/* ── 피드 카드: 보더 없는 흰 표면 ────────────────────── */
+.feed-item {
+    background-color: var(--bg-surface);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-2);
+    padding: var(--space-5);
+    margin-bottom: var(--space-6);
+}
+
+.feed-item h2,
+.feed-item h1 {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--fg-1);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    word-break: keep-all; /* 한글 어절 중간 줄바꿈 방지 */
+}
+
+.feed-item h2 {
+    font-size: 22px;
+    line-height: 1.15;
+}
+
+.feed-item h1 {
+    font-size: 32px;
+    line-height: 1.1;
+    margin-bottom: var(--space-3);
+}
+
+.feed-item h2 a,
+.feed-item h1 a {
+    color: inherit;
+}
+
+.feed-item h2 a:hover {
+    color: var(--mint-700);
+}
+
+.feed-item p {
+    margin: 0 0 var(--space-4);
+    color: var(--fg-2);
+    font-size: 15px;
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+/* ── 이미지 영역 ──────────────────────────────────── */
+.swiper {
+    width: 100%;
+    height: auto;
+    min-height: 200px; /* 이미지 로드 전 높이 확보 — CLS 완화 */
+    border-radius: var(--r-md);
+    background-color: var(--bg-subtle);
+    overflow: hidden;
+}
+
+.swiper-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-subtle);
+}
+
+.swiper-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: min(880px, 85vh);
+    object-fit: contain;
+    cursor: zoom-in;
+    transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.swiper-slide img:hover {
+    opacity: 0.94;
+}
+
+/* 상세 페이지 — 검정 윤곽선 + 6px 단색 sticker 그림자 (만화 스티커 톤) */
+.feed-item--detail .swiper {
+    border: 2px solid var(--border-strong);
+    box-shadow: var(--shadow-sticker);
+    margin-bottom: var(--space-2);
+}
+
+/* Swiper 컨트롤 — 검정 원 알약 */
+.swiper-button-next,
+.swiper-button-prev {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--bg-surface);
+    color: var(--fg-1);
+    box-shadow: var(--shadow-1);
+    transition: background-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+    background-color: var(--bg-pressed);
+}
+
+.swiper-button-next:active,
+.swiper-button-prev:active {
+    transform: scale(0.96);
+}
+
+.swiper-pagination-bullet {
+    background-color: var(--fg-1);
+    opacity: 0.3;
+}
+
+.swiper-pagination-bullet-active {
+    opacity: 1;
+}
+
+/* ── 출처: 이미지 아래 작은 회색 글 ─────────────────── */
+.feed-item .feed-item__source {
+    margin: var(--space-3) 0 0;
+    color: var(--fg-3);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+}
+
+/* ── 데브이벤트로 보내는 안내: 헤더와 같은 민트 간판 (시그니처) ── */
+.more-humor {
+    margin: var(--space-8) 0 calc(var(--space-4) + 6px); /* sticker 그림자 6px 여유 */
+    padding: var(--space-7) var(--space-6);
+    background-color: var(--primary);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sticker);
+    text-align: center;
+}
+
+.more-humor__title {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--fg-1);
+    text-wrap: balance;
+    word-break: keep-all;
+}
+
+.more-humor__lead {
+    margin: 0 0 var(--space-6);
+    color: var(--fg-1);
+    font-size: 15px;
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+/* button-primary MD: 검정 알약 + 흰 글자 */
+.more-humor__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    padding: 0 var(--space-6);
+    border-radius: var(--r-pill);
+    background-color: var(--fg-1);
+    color: var(--bg-surface);
+    font-size: 16px;
+    font-weight: 700;
+    transition: background-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.more-humor__button:hover {
+    background-color: var(--fg-2);
+}
+
+.more-humor__button:active {
+    transform: scale(0.98);
+}
+
+.more-humor__button:focus-visible {
+    outline: 3px solid var(--bg-surface);
+    outline-offset: 3px;
+}
+
+/* ── 알약 버튼 ghost (404) ──────────────────────────── */
+.back-home {
+    margin: 0 0 var(--space-4);
+    text-align: center;
+}
+
+.back-home a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 var(--space-4);
+    border-radius: var(--r-pill);
+    background-color: transparent;
+    border: 1.5px solid var(--border-2);
+    color: var(--fg-2);
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.back-home a:hover {
+    border-color: var(--border-strong);
+}
+
+.back-home a:active {
+    transform: scale(0.98);
+}
+
+/* ── 모달 ────────────────────────────────────────── */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background-color: oklch(0.18 0 0 / 0.92);
+    overflow: auto;
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: block;
+    max-width: 92%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: var(--r-md);
+}
+
+.modal-close {
+    position: absolute;
+    right: var(--space-5);
+    top: var(--space-4);
+    z-index: 1001;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--bg-surface);
+    color: var(--fg-1);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.modal-close:active {
+    transform: scale(0.96);
+}
+
+/* ── 푸터 ────────────────────────────────────────── */
+.main-footer {
+    margin-top: var(--space-8);
+    border-top: 1px solid var(--border-1);
+    color: var(--fg-3);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.main-footer .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-6);
+}
+
+.main-footer p {
+    margin: 0;
+}
+
+.social-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-3);
+}
+
+.social-links a {
+    color: var(--fg-2);
+    font-weight: 600;
+}
+
+.social-links a:hover {
+    color: var(--fg-1);
+}
+
+/* ── 반응형 ──────────────────────────────────────── */
+@media (max-width: 480px) {
+    .container {
+        padding: var(--space-4);
+    }
+
+    .main-header .container {
+        padding-top: var(--space-5);
+        padding-bottom: calc(var(--space-5) + 6px);
+    }
+
+    .signboard {
+        padding: var(--space-3) var(--space-5);
+    }
+
+    .main-header .site-title {
+        font-size: 28px;
+    }
+
+    .site-tagline {
+        font-size: 12px;
+    }
+
+    .feed-item {
+        padding: var(--space-4);
+        border-radius: var(--r-md);
+    }
+
+    .feed-item h2 {
+        font-size: 20px;
+    }
+
+    .feed-item h1 {
+        font-size: 28px;
+    }
+
+    .more-humor {
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .more-humor__title {
+        font-size: 24px;
+    }
+
+    .more-humor__button {
+        width: 100%;
+    }
+}
