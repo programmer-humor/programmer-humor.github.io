@@ -157,3 +157,7 @@ dist/
 # 빌드가 API 에서 받아 적는 데이터
 /public/data/
 /build-data/
+
+# 작업 문서 (공개 저장소에 올리지 않는다)
+.claude/
+docs/superpowers/

@@ -23,6 +23,8 @@ const API_PATH = '/front/v2/dev-humors';
 const MAX_TRIES = 3;
 // 목록과 상세를 받는 사이에 숨긴 한두 건만 뺀다. 더 많으면 상세 API 의 장애로 본다
 const MAX_DROPPED_PER_LANG = 2;
+// 상세를 한 번에 함께 받는 수. 운영 서버라 크게 올리지 않는다
+const DETAIL_CONCURRENCY = 5;
 
 /** @type {HumorLang[]} */
 const LANGS = ['ko', 'en'];
@@ -50,6 +52,35 @@ async function request({ fetchJson, wait }, url, { allow404 = false } = {}) {
 }
 
 /**
+ * limit 개씩 함께 처리하고 결과를 items 순서대로 돌려준다. 하나가 던지면 남은 것은 시작하지 않고 던진다
+ * @template T, R
+ * @param {T[]} items
+ * @param {number} limit
+ * @param {(item: T) => Promise<R>} run
+ * @returns {Promise<R[]>}
+ */
+async function mapLimit(items, limit, run) {
+  /** @type {R[]} */
+  const results = new Array(items.length);
+  let next = 0;
+  let failed = false;
+  const worker = async () => {
+    while (!failed && next < items.length) {
+      const index = next;
+      next += 1;
+      try {
+        results[index] = await run(items[index]);
+      } catch (error) {
+        failed = true;
+        throw error;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: limit }, worker));
+  return results;
+}
+
+/**
  * 유머 하나를 목록에서 빼고 전체 · 주제 건수를 맞춘다
  * @param {HumorListResponse} list
  * @param {HumorListItem} humor
@@ -68,6 +99,22 @@ function removeHumor(list, humor) {
 }
 
 /**
+ * 유머 한 건의 상세를 받는다. 404 면 null
+ * @param {Api} api
+ * @param {HumorLang} lang
+ * @param {number} id
+ * @returns {Promise<HumorDetail | null>}
+ */
+async function fetchDetail(api, lang, id) {
+  const url = `${API_PATH}/${id}?lang=${lang}`;
+  const { status, data } = await request(api, url, { allow404: true });
+  if (status === 404) return null;
+  const detail = /** @type {HumorDetail} */ (data);
+  if (detail?.id !== id) throw new Error(`상세 응답이 요청한 유머가 아닙니다: ${url}`);
+  return detail;
+}
+
+/**
  * @param {Api} api
  * @param {HumorLang} lang
  * @returns {Promise<{ list: HumorListResponse, details: HumorDetail[], dropped: number[] }>}
@@ -77,23 +124,21 @@ async function collectLang(api, lang) {
   const reply = await request(api, listUrl);
   const received = /** @type {HumorListResponse} */ (reply.data);
   if (!Array.isArray(received?.humors)) throw new Error(`목록 응답에 humors 배열이 없습니다: ${listUrl}`);
+  const replies = await mapLimit(received.humors, DETAIL_CONCURRENCY, ({ id }) => fetchDetail(api, lang, id));
   let list = received;
   /** @type {HumorDetail[]} */
   const details = [];
   /** @type {number[]} */
   const dropped = [];
-  for (const humor of received.humors) {
-    const url = `${API_PATH}/${humor.id}?lang=${lang}`;
-    const { status, data } = await request(api, url, { allow404: true });
-    if (status === 404) {
-      list = removeHumor(list, humor);
-      dropped.push(humor.id);
-      continue;
+  received.humors.forEach((humor, index) => {
+    const detail = replies[index];
+    if (detail) {
+      details.push(detail);
+      return;
     }
-    const detail = /** @type {HumorDetail} */ (data);
-    if (detail?.id !== humor.id) throw new Error(`상세 응답이 요청한 유머가 아닙니다: ${url}`);
-    details.push(detail);
-  }
+    list = removeHumor(list, humor);
+    dropped.push(humor.id);
+  });
   if (dropped.length > MAX_DROPPED_PER_LANG) {
     throw new Error(
       `${lang} 유머 ${dropped.length}건의 상세가 404 입니다(${dropped.join(', ')}). 상세 API 가 한꺼번에 404 를 준다 — 배포하지 않는다`
@@ -116,7 +161,7 @@ async function collectSitemap(api) {
 }
 
 /**
- * 두 언어의 목록 · 한 건과 sitemap 을 차례로 받는다. 하나라도 끝내 못 받으면 던진다
+ * 두 언어의 목록 · 한 건과 sitemap 을 받는다. 상세만 몇 건씩 함께 받고 나머지는 차례로 받는다. 하나라도 끝내 못 받으면 던진다
  * @param {Api} api
  * @returns {Promise<HumorData>}
  */
