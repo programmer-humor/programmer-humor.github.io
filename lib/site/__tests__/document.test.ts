@@ -34,7 +34,7 @@ describe('문서 머리', () => {
     expect(run({ language: 'ko' })).toBe('/humor/ko/');
     expect(run({ languages: [], language: 'en-GB' })).toBe('/humor/en/');
     expect(run({})).toBe('/humor/en/');
-    // navigator 를 읽다 예외가 나면 스크립트 없는 방문자와 같은 곳으로
+    // navigator 를 읽다 예외가 나면 한국어 첫 화면으로
     expect(run(undefined)).toBe('/humor/ko/');
   });
 

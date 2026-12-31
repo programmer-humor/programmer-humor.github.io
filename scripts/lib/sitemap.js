@@ -37,7 +37,7 @@ function sitemapUrls(htmlPaths, updates, siteUrl) {
 
   /** @param {HumorLang} lang */
   const homeUrl = (lang) => `${siteUrl}/humor/${lang}/`;
-  const homeAlternates = alternateLinks(homeUrl('ko'), homeUrl('en'), `${siteUrl}/`);
+  const homeAlternates = alternateLinks(homeUrl('ko'), homeUrl('en'), homeUrl('en'));
   const homes = LANGS.filter((lang) => made.has(`humor/${lang}/index.html`)).map(
     (lang) => `<url><loc>${homeUrl(lang)}</loc><changefreq>weekly</changefreq>${homeAlternates}</url>`
   );

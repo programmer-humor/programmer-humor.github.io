@@ -82,7 +82,7 @@ describe('buildHumorMeta', () => {
     expect(meta.description).not.toContain('\n');
   });
 
-  it('첫 화면: x-default 는 /, 주제 화면은 hreflang 없이 자기 자신이 canonical', () => {
+  it('첫 화면: x-default 는 영어 첫 화면, 주제 화면은 hreflang 없이 자기 자신이 canonical', () => {
     const home = buildHumorMeta('en', { kind: 'home' }, null);
     expect(home.canonical).toBe(`${SITE_URL}/humor/en/`);
     expect(home.description).toBe(HUMOR_HOME_DESCRIPTION.en);
@@ -90,7 +90,7 @@ describe('buildHumorMeta', () => {
     expect(home.alternates).toEqual([
       { hrefLang: 'ko', href: `${SITE_URL}/humor/ko/` },
       { hrefLang: 'en', href: `${SITE_URL}/humor/en/` },
-      { hrefLang: 'x-default', href: `${SITE_URL}/` },
+      { hrefLang: 'x-default', href: `${SITE_URL}/humor/en/` },
     ]);
     const topic = buildHumorMeta('ko', { kind: 'topic', topic: 'git' }, null);
     expect(topic.canonical).toBe(`${SITE_URL}/humor/ko/topics/git/`);
