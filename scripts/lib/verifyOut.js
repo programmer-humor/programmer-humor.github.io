@@ -101,7 +101,8 @@ function textOf(html, name) {
  * @returns {string} 그 화면의 canonical 이어야 하는 주소
  */
 function canonicalUrl({ kind, lang, id, slug }, siteUrl) {
-  if (kind === 'entry') return `${siteUrl}/`;
+  // 들머리(/ · /humor/)는 영어 첫 화면의 별칭이다
+  if (kind === 'entry') return `${siteUrl}/humor/en/`;
   if (kind === 'home') return `${siteUrl}/humor/${lang}/`;
   if (kind === 'topic') return `${siteUrl}/humor/${lang}/topics/${slug}/`;
   return `${siteUrl}/humor/${lang}/${id}/`;
@@ -188,6 +189,9 @@ function checkHtml(relPath, source, config) {
   }
   const noindex = tagsOf(html, 'meta').some(({ name, content }) => name === 'robots' && /noindex/i.test(content ?? ''));
   expect(!noindex, 'robots 메타에 noindex 가 있음');
+  // 즉시 넘기는 meta refresh 를 검색 엔진은 영구 리다이렉트로 읽는다. noscript 안의 것도 센다
+  const refresh = tagsOf(html, 'meta').some((meta) => /^refresh$/i.test(meta['http-equiv'] ?? ''));
+  expect(!refresh, 'meta refresh 가 있음');
   expectCanonical();
   if (page.kind === 'entry') {
     expect(live.includes('location.replace'), 'location.replace 가 없음');

@@ -5,7 +5,6 @@ import { humorTopicBySlug } from 'lib/utils/humor/topics';
 // 진입점은 / 이고, 유머 화면은 /humor/ko/ | /humor/en/ 아래에 있다. 화면의 언어는 주소의 언어만 본다. 모든 주소는 / 로 끝난다.
 
 export const HUMOR_PATH = '/humor';
-export const HUMOR_ENTRY_PATH = '/';
 export const HUMOR_LANGS: readonly HumorLang[] = ['ko', 'en'];
 
 export const readHumorLang = (value: unknown): HumorLang | null =>

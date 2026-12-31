@@ -44,7 +44,7 @@ describe('산출물 점검', () => {
     expect(checkHtml(ITEM, item(), site)).toEqual([]);
     expect(checkHtml('humor/ko/143/full/index.html', item(), site)).toEqual([]);
     expect(checkHtml('humor/en/index.html', html('en', AD + TITLE + canonical('/humor/en/')), site)).toEqual([]);
-    expect(checkHtml('index.html', html('ko', `<script>location.replace('/humor/ko/')</script>${canonical('/')}`), site)).toEqual([]);
+    expect(checkHtml('index.html', html('ko', `<script>location.replace('/humor/ko/')</script>${canonical('/humor/en/')}`), site)).toEqual([]);
     expect(checkHtml('404.html', html('ko', '<meta name="robots" content="noindex"/>'), site)).toEqual([]);
   });
 
@@ -56,7 +56,7 @@ describe('산출물 점검', () => {
   });
 
   it('들머리 · 404 에 광고 스크립트가 있으면 어긋남', () => {
-    expect(checkHtml('index.html', html('ko', `${AD}<script>location.replace('/humor/ko/')</script>${canonical('/')}`), site)).toHaveLength(1);
+    expect(checkHtml('index.html', html('ko', `${AD}<script>location.replace('/humor/ko/')</script>${canonical('/humor/en/')}`), site)).toHaveLength(1);
     expect(checkHtml('404.html', html('ko', `${AD}<meta name="robots" content="noindex"/>`), site)).toHaveLength(1);
   });
 
@@ -113,8 +113,8 @@ describe('산출물 점검: 조용히 빠지기 쉬운 것', () => {
     ['humor/ko/topics/git/index.html', '/humor/ko/topics/git/', AD + TITLE],
     [ITEM, '/humor/ko/143/', AD + TITLE + OG],
     ['humor/ko/143/full/index.html', '/humor/ko/143/', AD + TITLE + OG],
-    ['index.html', '/', REDIRECT],
-    ['humor/index.html', '/', REDIRECT],
+    ['index.html', '/humor/en/', REDIRECT],
+    ['humor/index.html', '/humor/en/', REDIRECT],
   ];
   const page = (path: string, head: string) => html('ko', head + canonical(path), '<h1>금요일 배포</h1>');
 
@@ -128,8 +128,28 @@ describe('산출물 점검: 조용히 빠지기 쉬운 것', () => {
     }
   });
 
+  // 즉시 넘기는 meta refresh 를 검색 엔진은 영구 리다이렉트로 읽는다. 들머리가 한국어로 넘기면 canonical(영어 첫 화면)과 어긋난다
+  it.each(pages)('%s 에 meta refresh 가 있으면 어긋남(noscript 안이어도)', (file, path, head) => {
+    for (const refresh of [
+      '<meta http-equiv="refresh" content="0;url=/humor/ko/"/>',
+      '<noscript><meta content="0;url=/humor/ko/" http-equiv="Refresh"/></noscript>',
+    ]) {
+      expect(checkHtml(file, page(path, head + refresh), site)).toEqual([
+        expect.stringMatching(new RegExp(`^${file}: .*meta refresh`)),
+      ]);
+    }
+  });
+
+  it.each(['index.html', 'humor/index.html'])('들머리 %s 의 canonical 은 영어 첫 화면', (file) => {
+    for (const path of ['/', '/humor/', '/humor/ko/']) {
+      expect(checkHtml(file, page(path, REDIRECT), site)).toEqual([
+        expect.stringMatching(new RegExp(`^${file}: canonical`)),
+      ]);
+    }
+  });
+
   it('들머리 · 404 는 client 가 달라도 광고 스크립트가 있으면 어긋남', () => {
-    expect(checkHtml('index.html', page('/', REDIRECT + OTHER_AD), site)).toEqual([expect.stringMatching(/^index\.html: 광고/)]);
+    expect(checkHtml('index.html', page('/humor/en/', REDIRECT + OTHER_AD), site)).toEqual([expect.stringMatching(/^index\.html: 광고/)]);
     expect(checkHtml('404.html', html('ko', NOINDEX + OTHER_AD), site)).toEqual([expect.stringMatching(/^404\.html: 광고/)]);
   });
 

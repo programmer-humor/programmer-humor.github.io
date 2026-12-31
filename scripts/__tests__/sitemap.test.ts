@@ -27,8 +27,8 @@ describe('sitemap', () => {
     ]);
   });
 
-  it('두 언어 첫 화면은 서로를 가리키고 x-default 는 /', () => {
-    const home = alt('ko', `${S}/humor/ko/`) + alt('en', `${S}/humor/en/`) + alt('x-default', `${S}/`);
+  it('두 언어 첫 화면은 서로를 가리키고 x-default 는 영어 첫 화면', () => {
+    const home = alt('ko', `${S}/humor/ko/`) + alt('en', `${S}/humor/en/`) + alt('x-default', `${S}/humor/en/`);
     expect(urls[0]).toBe(`<url><loc>${S}/humor/ko/</loc><changefreq>weekly</changefreq>${home}</url>`);
     expect(urls[1]).toBe(`<url><loc>${S}/humor/en/</loc><changefreq>weekly</changefreq>${home}</url>`);
   });

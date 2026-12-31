@@ -36,15 +36,11 @@ class MyDocument extends Document {
     return (
       <Html lang={lang}>
         <Head>
+          {/* 들머리는 스크립트로만 넘긴다. meta refresh 는 검색 엔진이 영구 리다이렉트로 읽어 canonical 과 어긋난다 */}
           {kind === 'entry' && (
-            <>
-              <script
-                dangerouslySetInnerHTML={{ __html: ENTRY_REDIRECT_SCRIPT }}
-              />
-              <noscript>
-                <meta httpEquiv="refresh" content="0;url=/humor/ko/" />
-              </noscript>
-            </>
+            <script
+              dangerouslySetInnerHTML={{ __html: ENTRY_REDIRECT_SCRIPT }}
+            />
           )}
           <script dangerouslySetInnerHTML={{ __html: GTM_SCRIPT }} />
           <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

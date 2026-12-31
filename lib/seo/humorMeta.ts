@@ -1,5 +1,4 @@
 import {
-  HUMOR_ENTRY_PATH,
   humorHomePath,
   humorItemPath,
   HumorRoute,
@@ -16,7 +15,8 @@ import { HumorDetail, HumorLang } from 'model/humor';
 
 // Programmer Humor 검색 노출(설계 15.6). 제목 · 설명 · canonical · hreflang · og · 빵 부스러기.
 // canonical: 유머 하나는 /humor/{lang}/{id}/ — 크게 보기(/full)와 ?topic= 주소도 이것을 가리킨다. 첫 화면 · 주제는 자기 자신.
-// hreflang: 두 언어에 다 나오는 유머(이미지 속 글자가 한국어가 아닌 것)와 첫 화면에만. x-default 는 영어 주소(첫 화면은 /)
+// hreflang: 두 언어에 다 나오는 유머(이미지 속 글자가 한국어가 아닌 것)와 첫 화면에만. x-default 는 영어 주소.
+// 들머리(/)는 영어 첫 화면의 별칭이라 x-default 로 쓰지 않는다: 넘기기만 하는 주소를 가리키면 검색 엔진이 첫 화면들을 / 의 중복으로 묶는다
 
 export const HUMOR_SITE_NAME = 'Programmer Humor';
 
@@ -153,7 +153,7 @@ export const buildHumorMeta = (
     alternates: [
       { hrefLang: 'ko', href: humorUrl(humorHomePath('ko')) },
       { hrefLang: 'en', href: humorUrl(humorHomePath('en')) },
-      { hrefLang: 'x-default', href: humorUrl(HUMOR_ENTRY_PATH) },
+      { hrefLang: 'x-default', href: humorUrl(humorHomePath('en')) },
     ],
     breadcrumb: null,
   };
